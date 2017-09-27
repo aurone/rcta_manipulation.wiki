@@ -22,9 +22,7 @@ screen -c <config>
 
 These setup files will not source rcta_ws/devel/setup.bash, so you need to source them before running screen.
 
-NOTE: The accelerator key specified for all these configurations is C-x. If you don't like that, you can change it in rcta_ws/scripts/screen.common.
-
-ANOTHER NOTE: If you intend to run RViz to visualize the system state, the path to prepared RViz config file (stuffed into the rviz tab) probably isn't right for you. If you want it to work out of the box, you need to set the environment variable ROS_WORKSPACE as the path to rcta_ws before running screen...or you can just modify the path stuffed into the rviz tab...or the screen config file.
+NOTE: The accelerator key specified for all these configurations is C-x. The general options passed to screen may be modified by editing, you can change it in rcta_ws/scripts/screen.common.
 
 After you've run screen and are attached to the session, you can fire off each of the commands stuffed into the various tabs in mostly-left-to-right order. If you want to command the robot through RViz, you probably need to fire off the rviz command last (it wants the planner to be running at startup to query available planners and such).
 
