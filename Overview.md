@@ -56,6 +56,6 @@ TODO: link to reachability constraints diagram
 
 ## Grasping Pipeline
 
-## Nodes
+## ROS Nodes
 
 * reposition_planner_node
