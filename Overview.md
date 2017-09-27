@@ -58,5 +58,6 @@ TODO: link to reachability constraints diagram
 
 ## ROS Nodes
 
-* [reposition_planner_node]
-* [grasp_object_executor]
+* [[reposition_planner_node]]
+* [[grasp_object_executor]]
+* [[move_arm_node]]
