@@ -1,14 +1,14 @@
-h3. Sending Reposition Commands
+# Sending Reposition Commands
 
-h4. Action Interface
+## Action Interface
 
 The state machine communicates with the reposition planner over an action interface defined by the RepositionBaseCommand action specification in rcta_msgs.
 
-h4. GraspingCommandPanel
+## GraspingCommandPanel
 
 TODO
 
-h4. Visualizations
+## Visualizations
 
 * base_probable_candidates - 3d visualization of all candidates returned by the reposition planner
 * candidate_footprints - 2d visualization of all candidates returned by the reposition planner
@@ -19,6 +19,6 @@ h4. Visualizations
 * grasp_candidates_checkIKPLAN          - visualizations related to the exhaustive search performed when the robot cannot be positioned on the left side of the gascan
 * grasp_candidates_checkIKPLAN_filtered - visualizations related to the exhaustive search performed when the robot cannot be positioned on the left side of the gascan
 
-h4. Troubleshooting
+## Troubleshooting
 
 TODO
