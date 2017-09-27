@@ -1,5 +1,9 @@
 # Installation
 
+## Before You Begin
+
+Install ROS Indigo from www.ros.org. Be sure to follow the steps all the way up through initializing the rosdep repository.
+
 ## Create a Catkin Workspace
 
 If you already have a catkin workspace, you may build the rcta_manipulation stack within that workspace. Otherwise, you need to create a catkin workspace. Regardless, the workspace will hereafter be referred to as __rcta_ws__.
