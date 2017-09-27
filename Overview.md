@@ -58,4 +58,4 @@ TODO: link to reachability constraints diagram
 
 ## ROS Nodes
 
-* reposition_planner_node
+* [reposition_planner_node]
