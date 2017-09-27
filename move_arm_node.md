@@ -17,6 +17,7 @@ move_arm_node implements the Arm Planner as a ROS Node.
 * ``rot_tolerance (double, default: 5.0)`` - degrees
 * ``joint_tolerance (double, default: 5.0)`` - degrees
 * ``workspace_frame (string)``
+* ``tip_link (string)``
 * ``workspace_min (geometry_msgs/Vector3)``
 * ``workspace_max (geometry_msgs/Vector3)``
 
