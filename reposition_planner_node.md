@@ -2,6 +2,8 @@
 
 ## Overview
 
+reposition_planner_node implements the Reposition Planner as a ROS Node.
+
 ## Static Parameters
 
 * Required by robot_model_loader::RobotModelLoader
