@@ -12,8 +12,6 @@ The (sim, real) configuration is for running a Gazebo simulation of the Roman. R
 
 The (sim, fake) configuration is a low-fidelity simulation of the Roman. Fake robot state is provided. Control is provided by teleporting the robot's joints. No sensor information is provided.
 
-Both sim configurations lack control for the gripper, so the same roman_simulator node that is run in the (live, fake) configuration also runs in the sim configurations. The state information provided by the roman_simulator node will be ignored.
-
 Each of these configurations has a corresponding GNU screen configuration file located in _rcta_ws_/scripts/screen\_(live\|sim)\_[fake]. You can start a screen session for the corresponding configuration via:
 
 ```bash
@@ -26,7 +24,7 @@ NOTE: The accelerator key specified for all these configurations is C-x. The gen
 
 After you've run screen and are attached to the session, you can fire off each of the commands stuffed into the various tabs in mostly-left-to-right order. If you want to command the robot through RViz, you probably need to fire off the rviz command last (it wants the planner to be running at startup to query available planners and such).
 
-## Live/Real Configuration
+## (Live, Real) Configuration
 
 ### Initialization
 
@@ -94,3 +92,13 @@ rosrun rviz rviz -d rcta_ws/config/rcta.rviz
 ```
 
 If everything is working correctly, you should see the Roman in RViz, visualized at the state of the robot. There should be two panel plugins added to the RViz window, containing widgets for sending commands to the arm, gripper, and running the reposition planner and grasping pipeline.
+
+## (Live, Fake) Configuration
+
+## (Sim, Real) Configuration
+
+## (Sim, Fake) Configuration
+
+The fake simulation configuration lacks control for the gripper, so the same roman_simulator node that runs (live, fake) configuration also runs in this configuration. The other state information provided by the roman_simulator node will be ignored.
+
+An additional node, odom_broadcaster, runs to provide a fake transform from odom_combined -> base_footprint. This is to mimic the (sim, real) configuration where odometry and localization are separate transforms determined by Gazebo and a localization node, respectively.
