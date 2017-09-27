@@ -2,7 +2,6 @@
 
 * [[Installation]]
 * [[Overview]]
-* [[Configuration]]
 * * [[Configure Grasp Planner]]
 * * [[Configure Reposition Planner]]
 * * [[Configure Grasping Pipeline]]
