@@ -12,6 +12,8 @@ The (sim, real) configuration is for running a Gazebo simulation of the Roman. R
 
 The (sim, fake) configuration is a low-fidelity simulation of the Roman. Fake robot state is provided. Control is provided by teleporting the robot's joints. No sensor information is provided.
 
+Both sim configurations lack control for the gripper, so the same roman_simulator node that is run in the (live, fake) configuration also runs in the sim configurations. The state information provided by the roman_simulator node will be ignored.
+
 Each of these configurations has a corresponding GNU screen configuration file located in _rcta_ws_/scripts/screen\_(live\|sim)\_[fake]. You can start a screen session for the corresponding configuration via:
 
 ```bash
