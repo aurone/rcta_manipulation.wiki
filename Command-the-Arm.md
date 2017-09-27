@@ -1,6 +1,6 @@
-h1. Sending Commands to the Arm
+# Sending Commands to the Arm
 
-h2. Move Group Command Panel
+## Move Group Command Panel
 
 For the best results, before rviz is run, the URDF and SRDF should uploaded to the ROS parameter server, and the @move_group@ node should be running, as the panel queries available functionality from it on startup. These preconditions should be met if the commands in all screen windows were successfully executed. If these conditions aren't met, RViz will start after a delay and the panel will have reduced functionality. Simply restart RViz after satisfying these conditions, and the panel will function normally.
 
@@ -16,7 +16,7 @@ The "Position Command" group defines the goal state for the active joint group. 
 
 The "Commands" group contains the controls for sending plan/execute requests to the arm. The "Plan/Move to Position" buttons send 6-dof wrist goals, and the "Plan/Move to Configuration" buttons send joint goals. "Copy Current State" will populate the command state using the current state of /tf and /joint_states.
 
-h2. Visualizations
+## Visualizations
 
 Many visualizations are provided by RViz via the "MarkerArray" display (already added in the default RViz config file) on the "visualization_markers" topic. Some of these visualizations can be particularly expensive to render and can be disabled by unchecking their namespaces inside the MarkerArray display config.
 
@@ -36,9 +36,9 @@ Some more, but commonly disabled, visualizations, from the arm planner itself:
 * goal_state
 * trajectory
 
-h2. Troubleshooting
+## Troubleshooting
 
-h3. The arm doesn't move when a plan+execution request is sent.
+### The arm doesn't move when a plan+execution request is sent.
 
 First, check is that the arm planner received the request. If the request was received, there should be a good number of logs in the @move@ window in screen with a recent warning that says "Planning!!!!!".
 
@@ -56,11 +56,11 @@ If a plan was successfully computed, you can check the @ctrl@ screen, which shou
 
 Try again, we had some instances of needing to send the same command twice to make the arm respond.
 
-h3. The Move Group Command Panel is not available in RViz or fails to load
+### The Move Group Command Panel is not available in RViz or fails to load
 
 If you may have closed the Move Group Command Panel, you can retrieve the panel in RViz by navigation to Panels > Add New Panel
 
-h3. Visualizations don't show up in RViz
+### Visualizations don't show up in RViz
 
 If the MarkerArray display topic is enabled, and the relevant namespace is enabled, this is likely the MD5 issue between Indigo and Jade. If you look at the output from the sender of the visualization messages (the move screen window in this case), you'll see an error printed regarding expected and actual MD5 sums of the messages.
 
