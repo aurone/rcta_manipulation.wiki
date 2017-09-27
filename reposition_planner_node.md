@@ -47,7 +47,7 @@ reposition_planner_node implements the Reposition Planner as a ROS Node.
 * ``~grasping/best_dist (double)``
 * ``~exhaustive_grasping/best_dist (double)``
 * ``~candidate_frame (int)``
-* ``~grasping/max_grasp_candidates (int)``
+* ``~max_grasp_candidates (int)``
 * Required by rcta::GascanGraspPlanner
   * ``grasping/gas_canister_mesh_scale (double)``
   * ``grasping/degree (int)``
