@@ -1,6 +1,5 @@
 # Table of Contents
 
-* [[Before You Begin]]
 * [[Installation]]
 * [[Overview]]
 * [[Configuration]]
