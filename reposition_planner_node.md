@@ -4,8 +4,8 @@
 
 ## Static Parameters
 
-* Required by robot_model_loader/RobotModelLoader
-  * ``robot_description (string)``
+* Required by robot_model_loader::RobotModelLoader
+    * ``robot_description (string)``
   * ``robot_description_semantic (string)``
 * ``~tracked_marker_id (int)``
 * ``~tracked_marker_attached_link (string)``
@@ -46,11 +46,12 @@
 * ``~exhaustive_grasping/best_dist (double)``
 * ``~candidate_frame (int)``
 * ``~grasping/max_grasp_candidates (int)``
-* ``gas_canister_mesh_scale (double)``
-* ``grasping/degree (int)``
-* ``grasping/control_points (geometry_msgs/Point[])``
-* ``grasping/wrist_to_tool_transform (geometry_msgs/Pose)``
-* ``grasping/pregrasp_to_grasp_offset_m (double)``
+* Required by rcta::GascanGraspPlanner
+  * ``gas_canister_mesh_scale (double)``
+  * ``grasping/degree (int)``
+  * ``grasping/control_points (geometry_msgs/Point[])``
+  * ``grasping/wrist_to_tool_transform (geometry_msgs/Pose)``
+  * ``grasping/pregrasp_to_grasp_offset_m (double)``
 
 ## Subscribed Topics
 
