@@ -1,6 +1,6 @@
-h1. Run
+# Run
 
-h2. Quick Primer From the Top o' Me Head
+## Quick Primer From the Top o' Me Head
 
 There are (theoretically) four run configurations setup for running the code:
 
@@ -17,9 +17,11 @@ The sim/real configuration is a full gazebo simulation of the Roman, providing s
 
 The sim/fake configuration is very low-fidely simulation of the Roman. Fake state for the robot is provided. Control is provided by teleporting the robot's joints. No sensor information is provided.
 
-Each of these configurations has a corresponding GNU screen configuration file located in rcta_ws/scripts/screen_(live|sim)_[fake]. You can start a screen session for the corresponding configuration via:
+Each of these configurations has a corresponding GNU screen configuration file located in rcta_ws/scripts/screen\_(live\|sim)\_[fake]. You can start a screen session for the corresponding configuration via:
 
-    @screen -c <config>@
+```bash
+screen -c <config>
+```
 
 These setup files will not source rcta_ws/devel/setup.bash, so you need to source them before running screen.
 
@@ -29,55 +31,71 @@ ANOTHER NOTE: If you intend to run RViz to visualize the system state, the path 
 
 After you've run screen and are attached to the session, you can fire off each of the commands stuffed into the various tabs in mostly-left-to-right order. If you want to command the robot through RViz, you probably need to fire off the rviz command last (it wants the planner to be running at startup to query available planners and such).
 
-h2. Live/Real Configuration
+## Live/Real Configuration
 
-h3. Initialization
+### Initialization
 
 Log in to AM1.
 
-    @ssh rcta@tl1-1-am1@
+```bash
+ssh rcta@tl1-1-am1
+```
 
 Initialize the Limb(s). Keep the hand unplugged until after the limb and torso have been initialized.
 
-    @~/init_limb.sh@
+```bash
+~/init_limb.sh
+```
 
 I only saw this script available on Roman 1. Initialize the limbs/torso on Roman 4 using whatever method is available there.
 
 With the e-stop pressed, plug in the hand. Initialize the hand.
 
-    @~/init_hand.sh@
+```
+~/init_hand.sh
+```
 
 As above, this script only exists on Roman 1.
 
 Start the Limb(s) and Hand(s).
 
-    @~/start_limb.sh@
+```bash
+~/start_limb.sh
+```
 
 And again, this script only exists on Roman 1.
 
 Create a new screen window and start a roscore. This could be done on any machine. This does NOT need to be done if a roscore is already running on the navbox.
 
-    @source ~/setup_ros.sh@
-@roscore@
+```bash
+source ~/setup_ros.sh
+roscore
+```
 
 Create a new screen window in the limb/torso/client screen, and start the jpl<->ros translators. This needs to be done on the machine specified in $RS_LIMB_ROOT/sbin/ipc.cfg (there should be two entries with ROS2JPL and JPL2ROS in the variable names).
 
-    @source ~/setup_ros.sh@
-@roslaunch roman_client_ros_utils start_roman_ros_translators.launch@
+```bash
+source ~/setup_ros.sh
+roslaunch roman_client_ros_utils start_roman_ros_translators.launch
+```
 
 Start the reposition and grasping planners (on Roman 4, this was done on AM3, on Roman 1, this was done from a developer laptop).
 
-    @cd rcta_ws@
-@source rcta_ws/devel/setup.bash@ (if not already done)
-@<export ROS_MASTER_URI and ROS_IP to configure the appropriate roscore and host IP>@
-@screen -c scripts/screen_live@
+```bash
+cd rcta_ws
+source rcta_ws/devel/setup.bash # if not already done
+export ROS_MASTER_URI and ROS_IP to configure the appropriate roscore and host IP
+screen -c scripts/screen_live
+```
 
 The processes do not auto-start (but probably can), so execute them all manually. You don't need to start the rviz window setup by this screen file, but should instead start this on a developer computer, with its ROS_MASTER_URI environment variable pointed to the running roscore.
 
 On the developer computer, run rviz.
 
-    @cd rcta_ws@
-@<export ROS_MASTER_URI and ROS_IP to configure the appropriate roscore and host IP>@
-@rosrun rviz rviz -d rcta_ws/config/rcta.rviz@
+```bash
+cd rcta_ws
+export ROS_MASTER_URI and ROS_IP to configure the appropriate roscore and host IP
+rosrun rviz rviz -d rcta_ws/config/rcta.rviz
+```
 
 If everything is working correctly, you should see the Roman in RViz, visualized at the state of the robot. There should be two panel plugins added to the RViz window, containing widgets for sending commands to the arm, gripper, and running the reposition planner and grasping pipeline.
