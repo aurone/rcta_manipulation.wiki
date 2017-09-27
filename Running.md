@@ -1,23 +1,18 @@
 # Run
 
-## Quick Primer From the Top o' Me Head
+There are four premade run configurations for running the code. Each configuration
+is intended for either a live or simulated environment and is provided with either
+real data or fake data.
 
-There are (theoretically) four run configurations setup for running the code:
+The (live, real) configuration is for running on a live system, A set of ROS nodes for translating between JPL and ROS message types should be running to provide robot state and control. Sensor data from the hardware sensors should also be available.
 
-* live/real
-* live/fake
-* sim/real
-* sim/fake
+The (live, fake) configuration is for running the code as if it were on a live system. The JPL controllers are substituted with surrogates to provide fake robot state and control. No sensor data is provided.
 
-The live/real configuration is for running on a live system, with the JPL/ROS translators available and running.
+The (sim, real) configuration is for running a Gazebo simulation of the Roman. Robot state, control, and sensor data are all provided by Gazebo.
 
-The live/fake configuration is for running the code as if it were on a live system, but doesn't expect the JPL/ROS translators to be running. Fake arm and gripper state is available but only control for the (fake) gripper is available.
+The (sim, fake) configuration is a low-fidelity simulation of the Roman. Fake robot state is provided. Control is provided by teleporting the robot's joints. No sensor information is provided.
 
-The sim/real configuration is a full gazebo simulation of the Roman, providing state and sensor information and control of the arm via gazebo controllers.
-
-The sim/fake configuration is very low-fidely simulation of the Roman. Fake state for the robot is provided. Control is provided by teleporting the robot's joints. No sensor information is provided.
-
-Each of these configurations has a corresponding GNU screen configuration file located in rcta_ws/scripts/screen\_(live\|sim)\_[fake]. You can start a screen session for the corresponding configuration via:
+Each of these configurations has a corresponding GNU screen configuration file located in _rcta_ws_/scripts/screen\_(live\|sim)\_[fake]. You can start a screen session for the corresponding configuration via:
 
 ```bash
 screen -c <config>
