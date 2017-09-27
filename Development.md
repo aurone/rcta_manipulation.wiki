@@ -1,6 +1,6 @@
 # Assumptions and Possible (Probable) Integration Issues
 
-At least one link is present in my URDF that wasn't in the original URDF made by Sisir. I added a link named 'base_footprint', rigidly attached to the 'base_link' frame, that represents the pose of the robot with the z component meaning the height of contact surface between the ground and the robot (as opposed to 'base_link' where z = <some non-zero value> when the robot is on flat terrain). This frame is relevant to the command messages going into the repositioning planner and grasping pipeline. Fields that mention base_link actually mean base_footprint, since it's effectively the root link of the robot.
+At least one link is present in my URDF that wasn't in the original URDF. I added a link named 'base_footprint', rigidly attached to the 'base_link' frame, that represents the pose of the robot with the z component meaning the height of contact surface between the ground and the robot (as opposed to 'base_link' where z = <some non-zero value> when the robot is on flat terrain). This frame is relevant to the command messages going into the repositioning planner and grasping pipeline. Fields that mention base_link actually mean base_footprint, since it's effectively the root link of the robot.
 
 The above configurations all provide a dummy transform between an external 'odom_combined' frame and 'base_footprint' to represent the odometry of the robot. It's a placeholder at this point (identity transform), but watch out for it breaking your TF tree.
 
