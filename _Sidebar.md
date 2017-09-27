@@ -11,4 +11,5 @@
 * Node Documentation
   * [[reposition_planner_node]]
   * [[grasp_object_executor]]
+  * [[move_arm_node]]
 * [[Development]]
