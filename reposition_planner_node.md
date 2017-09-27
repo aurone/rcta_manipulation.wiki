@@ -47,7 +47,7 @@
 * ``~candidate_frame (int)``
 * ``~grasping/max_grasp_candidates (int)``
 * Required by rcta::GascanGraspPlanner
-  * ``gas_canister_mesh_scale (double)``
+  * ``grasping/gas_canister_mesh_scale (double)``
   * ``grasping/degree (int)``
   * ``grasping/control_points (geometry_msgs/Point[])``
   * ``grasping/wrist_to_tool_transform (geometry_msgs/Pose)``
