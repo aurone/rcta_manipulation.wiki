@@ -1,4 +1,4 @@
-h1. Tweaking Grasp Pose Generation
+# Tweaking Grasp Pose Generation
 
 The grasp pose generation is very simple. In the object frame, a three-dimensional spline is defined along the handle (via config). At each point along this spline, a particular orientation is chosen (according to a policy) creating a valid pose for the "tool" frame of the robot. The tool frame is an imaginary frame fixed relative to the robot's wrist where the handle should rest in the gripper. There are some additional policies related to sampling and prioritizing poses along the spline  but otherwise that's all there is to it.
 
@@ -8,11 +8,11 @@ The arm motion to get to the grasp pose is split into two parts: a planned motio
 
 The parameters one can modify are specified in @rcta/config/planning/gascan_grasping.yaml@.
 
-h2. gas_canister_mesh_scale, degree, and control_points
+## gas_canister_mesh_scale, degree, and control_points
 
 These parameters define the grasping spline generated in the frame of the object. If a new gascan is ever used, these parameters need to be regenerated. Note that there is also a correction transform in the reposition planner that changes the frame of the gascan to follow certain conventions that it expects, and will also need to be changed if a new gascan is used.
 
-h2. wrist_to_tool_transform
+## wrist_to_tool_transform
 
 This is the fixed offset, relative to the wrist of the robot, that defines the tool frame.
 
@@ -20,6 +20,6 @@ The orientation of the tool frame, relative to the wrist, directly affects the o
 
 The position of the tool frame, relative to the wrist, directly affects where the wrist should be placed relative to the grasp spline. Though nominally this is the offset required to place the tool frame along the grasp spline, the value can be modified to "calibrate" the tool frame to account for any repeatable error in the object's pose.
 
-h2. pregrasp_to_grasp_offset_m
+## pregrasp_to_grasp_offset_m
 
 This is the fixed offset, relative to the wrist frame, that defines the distance along the x-axis between the pregrasp and grasp poses.
