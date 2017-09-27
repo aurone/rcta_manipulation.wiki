@@ -5,7 +5,7 @@
   * [[Configure Grasp Planner]]
   * [[Configure Grasping Pipeline]]
   * [[Configure Reposition Planner]]
-* Running
+* [[Running]]
   * [[Request Reposition Poses]]
   * [[Send Grasp Commands]]
 * Node Documentation
